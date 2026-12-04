@@ -6,6 +6,7 @@ import re
 from urllib.parse import unquote
 
 import nbformat
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,12 +30,20 @@ def main():
         # A successfully executed setup cell can legitimately have no output.
         assert any(c.outputs for c in cells), f"Missing notebook results: {path.name}"
         assert not any(o.get("name") == "stderr" for c in cells for o in c.outputs), f"Unexpected stderr: {path.name}"
-        report = ROOT / "reports" / f"{path.stem}.html"
-        html = report.read_text(encoding="utf-8")
-        assert "<script" not in html.lower()
-        assert not re.search(r'<(?:img|link|iframe)\b[^>]*(?:src|href)=[\"\']https?://', html, flags=re.IGNORECASE)
-        assert "data:image/png;base64," in html
-        notebooks.append({"name": path.name, "executed_cells": len(cells), "offline_html": True, "stderr": False})
+        report = ROOT / "reports" / f"{path.stem}.pdf"
+        pdf = PdfReader(report)
+        assert 4 <= len(pdf.pages) <= 6, report.name
+        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+        assert len(text) > 2500 and "я " in text.lower(), report.name
+        required_sections = {
+            "01_regression": ["Настройки моделей и проверка", "Подробный разбор ошибок"],
+            "02_classification": ["Подготовка признаков и настройки", "Кривые качества на тестовой части"],
+            "03_clustering": ["DBSCAN и устойчивость KMeans", "Своя реализация и дополнительные проверки"],
+        }
+        assert all(section in text for section in required_sections[path.stem]), report.name
+        assert not any(word in text.lower() for word in ["codex", "пожарск", "анализ учебного кейса"]), report.name
+        notebooks.append({"name": path.name, "executed_cells": len(cells), "pdf_pages": len(pdf.pages), "stderr": False})
+    assert not list((ROOT / "reports").glob("*.html"))
     reproduction = json.loads((ROOT / "results/reproduction_check.json").read_text(encoding="utf-8"))
     assert reproduction["status"] == "passed"
     for name, digest in reproduction["source_sha256"].items():
@@ -43,7 +52,7 @@ def main():
     result = {"status": "passed", "checked_local_markdown_links": checked_links, "notebooks": notebooks,
               "source_hashes_match_reproduction": True, "png_figures": 7}
     (ROOT / "results/delivery_check.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"Delivery checks passed: {checked_links} links, 3 executed notebooks, 3 offline HTML, 7 figures")
+    print(f"Delivery checks passed: {checked_links} links, 3 executed notebooks, 3 PDF reports, 7 figures")
 
 
 if __name__ == "__main__":

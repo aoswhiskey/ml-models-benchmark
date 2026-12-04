@@ -5,7 +5,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_LEVEL = ["README.md", "NOTICE.md", ".gitignore", ".gitattributes", "requirements.txt", "requirements-lock.txt"]
+TOP_LEVEL = ["README.md", "NOTICE.md", ".gitignore", ".gitattributes", "requirements.txt", "requirements-lock.txt", "requirements-pdf.txt"]
 FOLDERS = [".github", "src", "scripts", "tests", "notebooks", "docs", "data", "results", "reports"]
 
 

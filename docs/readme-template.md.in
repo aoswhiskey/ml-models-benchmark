@@ -17,9 +17,9 @@
 
 | Задача | Результат | Ноутбук | Отчёты |
 |---|---|---|---|
-| Цена автомобиля | $regression_model: RMSE $regression_rmse, R² $regression_r2 на тестовой части | [Регрессия](notebooks/01_regression.ipynb) | [PDF](reports/01_regression.pdf) · [HTML](reports/01_regression.html) |
-| Pima | $classification_model: average precision $classification_ap, ROC AUC $classification_auc на тестовой части | [Классификация](notebooks/02_classification.ipynb) | [PDF](reports/02_classification.pdf) · [HTML](reports/02_classification.html) |
-| Блюда | KMeans: silhouette $silhouette; устойчивых групп на этих признаках не получилось | [Кластеризация](notebooks/03_clustering.ipynb) | [PDF](reports/03_clustering.pdf) · [HTML](reports/03_clustering.html) |
+| Цена автомобиля | $regression_model: RMSE $regression_rmse, R² $regression_r2 на тестовой части | [Регрессия](notebooks/01_regression.ipynb) | [PDF](reports/01_regression.pdf) |
+| Pima | $classification_model: average precision $classification_ap, ROC AUC $classification_auc на тестовой части | [Классификация](notebooks/02_classification.ipynb) | [PDF](reports/02_classification.pdf) |
+| Блюда | KMeans: silhouette $silhouette; устойчивых групп на этих признаках не получилось | [Кластеризация](notebooks/03_clustering.ipynb) | [PDF](reports/03_clustering.pdf) |
 
 Модели для регрессии и классификации выбирал по кросс-валидации. Тестовую часть использовал для финальной проверки.
 

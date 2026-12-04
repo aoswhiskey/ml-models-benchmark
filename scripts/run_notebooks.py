@@ -1,11 +1,11 @@
-"""Execute each notebook in a new kernel; export standalone offline HTML."""
+"""Execute each notebook in a new kernel and update PDF reports."""
 import argparse
 import asyncio
 import json
 import os
 from pathlib import Path
-import re
 import sys
+import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +18,6 @@ if sys.platform == "win32":
 
 import nbformat
 from nbclient import NotebookClient
-from nbconvert import HTMLExporter
 
 
 def main():
@@ -50,24 +49,11 @@ def main():
             raise RuntimeError(f"Error output in {path.name}")
         notebook.metadata["kernelspec"] = {"display_name": "Python 3", "name": "python3", "language": "python"}
         nbformat.write(notebook, path)
-        exporter = HTMLExporter(template_name="classic", exclude_input=True,
-                                exclude_input_prompt=True, exclude_output_prompt=True)
-        body, _ = exporter.from_notebook_node(notebook, resources={"metadata": {"name": path.stem}})
-        body = re.sub(r"<script\b[^>]*>[\s\S]*?</script>", "", body, flags=re.IGNORECASE)
-        body = re.sub(r'<link\b[^>]*href=[\"\']https?://[^>]*>', "", body, flags=re.IGNORECASE)
-        style = """<style>body{background:#f4f6f8;color:#243746;font-family:Arial,sans-serif;line-height:1.55}
-        #notebook-container{max-width:1220px;margin:24px auto;padding:32px;background:#fff;box-shadow:none}
-        h1{font-size:29px!important;line-height:1.3!important}h2{color:#245b78;margin-top:28px!important}
-        .text_cell_render{font-size:15px}table{font-size:11px!important}img{max-width:100%;height:auto}
-        @media print{body{background:white}#notebook-container{margin:0;padding:0}}</style>"""
-        body = body.replace("</head>", style + "</head>")
-        target = ROOT / "reports" / f"{path.stem}.html"
-        target.parent.mkdir(exist_ok=True)
-        target.write_text(body, encoding="utf-8")
         seconds = time.perf_counter() - start
         count = sum(c.cell_type == "code" for c in notebook.cells)
         executed.append({"notebook": path.name, "code_cells": count, "seconds": seconds, "errors": 0, "fresh_kernel": True})
-        print(f"Executed {count} cells in {seconds:.1f}s; exported {target.name}", flush=True)
+        print(f"Executed {count} cells in {seconds:.1f}s; saved {path.name}", flush=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/build_report.py")], check=True)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/notebook_execution.json").write_text(json.dumps(executed, indent=2) + "\n", encoding="utf-8")
 

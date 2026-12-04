@@ -1,3 +1,4 @@
 # Preserve delivered bytes: reproducibility receipts hash source and data files.
 # No Git LFS is needed; notebooks remain directly viewable on GitHub.
 * -text -filter
+*.pdf binary
