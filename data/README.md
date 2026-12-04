@@ -18,12 +18,6 @@
 python scripts/import_data.py --cars /path/used_cars_UK.csv --pima /path/diabetes.csv --food /path/healthy_eating_dataset.csv
 ```
 
-Если исходные учебные материалы лежат в `C:\ITMO`, можно использовать:
-
-```text
-python scripts/import_data.py --source-root C:\ITMO
-```
-
 Перед копированием скрипт сверяет контрольные суммы с `manifest.json`. Если файл из источника обновился, он может не подойти для повторения сохранённых результатов.
 
 Проверить свою реализацию KMeans можно без CSV:

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "checked_local_markdown_links": 20,
+  "checked_local_markdown_links": 23,
   "notebooks": [
     {
       "name": "01_regression.ipynb",

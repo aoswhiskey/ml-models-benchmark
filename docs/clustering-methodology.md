@@ -1,59 +1,74 @@
-# Nutrition clustering: exploratory methodology
+# Как я сравнивал способы кластеризации
 
-This experiment describes the geometry of the supplied 2,000-row nutrition table. It does not validate a health classifier or establish that a real population contains these clusters. All rows remain in the analysis. There are no observation dates, so no dates or temporal trends are invented.
+Я попробовал разделить 2000 строк с блюдами на группы по нутриентам. Сравнил KMeans, Ward и DBSCAN, проверил устойчивость разбиения и написал свой KMeans на NumPy. Все строки оставил в анализе.
 
-## Features and preprocessing
+## Признаки
 
-The nine numeric features are `calories`, `protein_g`, `carbs_g`, `fat_g`, `fiber_g`, `sugar_g`, `sodium_mg`, `cholesterol_mg`, and `serving_size_g`. `StandardScaler` is fitted to the full table for this explicitly exploratory analysis. This equalizes units; it also means that correlated nutrition variables can give related information additional influence. IDs, names, image URLs, `is_healthy`, `diet_type`, ratings, and preparation details do not enter the clustering matrix. Missing or nonfinite nutrition values cause an explicit error instead of silently dropping observations.
+Использовал `calories`, `protein_g`, `carbs_g`, `fat_g`, `fiber_g`, `sugar_g`, `sodium_mg`, `cholesterol_mg`, `serving_size_g`. Привёл их к одному масштабу через `StandardScaler`, обученный на всей таблице. Это исследование структуры данного файла; отдельного test здесь нет.
 
-The snapshot contains no missing values and no duplicated nutrition rows. Random-looking meal names and `example.com` image URLs suggest generated data, but its generation process has not been independently confirmed. Results describe this file and should not be generalized to real diets or health outcomes.
+ID, названия, URL, `is_healthy`, `diet_type`, рейтинги и время приготовления в расстояния не входят. Пропуски и бесконечные значения вызывают ошибку. В этом файле нет пропусков и полных повторов по выбранным нутриентам. Связанные между собой признаки могут сильнее влиять на расстояния — масштабирование этого не устраняет.
 
-## Candidate comparison
+В таблице нет дат наблюдения. Названия и ссылки `example.com` похожи на вымышленные, но способ создания данных неизвестен. Поэтому выводы делаю только об этом файле.
 
-KMeans uses k-means++ initialization, `n_init=10`, and seed 42 for each `k=2,...,6`. Ward agglomerative clustering uses the same five values of k on the same scaled features. For each method separately, the largest full-data silhouette chooses k; a tie chooses the smaller k. Davies–Bouldin and Calinski–Harabasz scores are also reported as descriptive diagnostics. No external label selects a model. These are selection scores on the data being described, not estimates of held-out performance.
+## Какие настройки сравнил
 
-DBSCAN uses the prespecified grid `eps={1.8,2.1,2.4}` and `min_samples=15` in the same nine-dimensional scaled space. Every candidate reports the number of clusters, noise count, and coverage. Its silhouette and other internal scores are computed **only on non-noise observations** and are undefined unless there are at least two clusters and fewer clusters than covered observations. An all-noise or one-cluster result therefore has a blank CSV score / JSON `null`. A high conditional silhouette with low coverage is not a winner over a method covering every row. The three DBSCAN candidates are retained; there is no universal algorithm ranking.
+| Метод | Настройки | Как выбирал результат |
+|---|---|---|
+| KMeans | `k=2…6`, k-means++, `n_init=10`, seed 42 | Лучший silhouette; при равенстве меньшее k |
+| Ward | `k=2…6`, те же масштабированные признаки | Лучший silhouette; при равенстве меньшее k |
+| DBSCAN | `eps=1.8, 2.1, 2.4`, `min_samples=15` | Сохранил все варианты с числом кластеров, шумом и покрытием |
 
-PCA is fitted after scaling, solely to project assignments for inspection. Its explained variance is recorded. The displayed DBSCAN setting is the fixed middle grid value, eps=2.1, rather than a score-selected winner. Apparent separation in a two-dimensional projection is not a validation result.
+Также посчитал Davies–Bouldin и Calinski–Harabasz. Внешние метки в выборе не участвовали. Эти показатели описывают разбиение той же таблицы, на которой выбирались параметры.
 
-## Stability and the educational implementation
+Для DBSCAN считаю внутренние метрики только без шума. Silhouette определён, если осталось хотя бы два кластера и кластеров меньше, чем точек. При одном кластере или одном шуме сохраняю пустую ячейку CSV / `null` JSON. Вместе с метрикой показываю покрытие: высокий silhouette на небольшой части данных нельзя прямо сравнить с результатом на всех строках.
 
-For the internally selected KMeans k, five deterministic 80% samples without replacement use seeds 42–46. Each repetition fits **its own scaler on its own sample**, fits KMeans with ten initializations, then transforms and assigns all original observations. Adjusted Rand index compares these assignments with the full-data reference. This describes sensitivity to sampling, scaling, and initialization. Because predictions overlap the reference observations, it is not an independent test and does not measure out-of-sample accuracy.
+PCA использовал только для рисунка и сохранил долю объяснённой дисперсии. На рисунке DBSCAN показан при заранее выбранном среднем `eps=2.1`. Двумерная картинка не заменяет проверку в девятимерном пространстве.
 
-`src/kmeans.py` implements CPU Lloyd iterations with NumPy, k-means++ initialization, ten restarts, an iteration limit, convergence checking, and explicit empty-cluster handling. Empty centers move to different currently worst represented observations; occupied centers update to their assigned means. If fewer distinct observations than clusters exist, some clusters can remain empty, with finite centers and a defined objective. The lowest-inertia restart is retained and final labels match nearest-center predictions.
+## Устойчивость
 
-Tests verify a known optimum and its exact sum of squared distances, monotonic objective values, deterministic restarts, duplicate and identical observations, a one-iteration stop, and invalid inputs. Agreement with scikit-learn and its inertia are reported only as implementation diagnostics. Similar results from two implementations alone do not prove either one correct.
+Для выбранного k у KMeans пять раз взял по 80% строк без возвращения, seed 42–46. Каждый раз заново обучил scaler и KMeans с десятью инициализациями, затем присвоил кластеры всем 2000 строкам. Сравнил их с полным разбиением через ARI.
 
-## External labels and the calorie audit
+Так проверил чувствительность к составу выборки, масштабу и инициализации. Это не независимая оценка на новых данных: строки пересекаются с полным разбиением.
 
-Only after feature selection, fitting, and internal k selection are complete, ARI against `is_healthy` and `diet_type` is computed for description. Noise is treated as an extra label in these external ARIs and is stated explicitly. Raw-unit cluster profiles also report the posthoc fraction carrying the healthy label. These labels do not establish independent cluster ground truth.
+## Свой KMeans
 
-In this snapshot, every `is_healthy` value equals the deterministic rule:
+В [src/kmeans.py](../src/kmeans.py) реализовал алгоритм Ллойда, k-means++, десять запусков, ограничение итераций и проверку сходимости. Пустые центры переношу в разные точки с наибольшей текущей ошибкой. Остальные центры обновляю средними своих групп.
+
+Сохраняю запуск с наименьшей inertia — суммой квадратов расстояний до центров. Итоговые метки совпадают с назначением ближайшего центра. Если разных точек меньше, чем кластеров, часть групп может остаться пустой, но центры и значение ошибки остаются конечными.
+
+Тестами проверил известный оптимум и точную сумму квадратов, невозрастание ошибки, повторяемость запусков, одинаковые точки, дубликаты, остановку после одной итерации и неверные входы. Сравнение со sklearn оставил как дополнительную проверку; одинакового локального решения не требую.
+
+## Метки и формула калорий
+
+После выбора кластеров посчитал ARI с `is_healthy` и `diet_type`. В этом сравнении шум DBSCAN — отдельная метка. Также сохранил средние нутриенты в исходных единицах и долю `is_healthy` в каждой группе. Номера кластеров условны и не совпадают по смыслу между методами.
+
+Во всех 2000 строках `is_healthy` совпал с правилом:
 
 ```python
 (calories < 700) & (fat_g < 25) & (sugar_g < 20)
 ```
 
-Recovering that label from its component nutrients would recover a threshold rule, not demonstrate a validated nutritional health assessment. The exact-match count is recalculated by the pipeline.
+Это свойство разметки файла. По нему нельзя подтвердить пользу блюда для здоровья.
 
-The original notebooks also retained only rows satisfying:
+Отдельно проверил, как отбор по ошибке меняет результат формулы калорий:
 
 ```python
 abs(calories - (4 * protein_g + 4 * carbs_g + 9 * fat_g)) < 150
 ```
 
-That keeps 521 of the 2,000 observations in the supplied snapshot. `formula_audit.csv` compares the fixed macro-calorie baseline on **all observations** with this old selected subset, including counts, MAE, RMSE, R², and signed residuals. The subset is chosen using the regression target (`calories`) and its prediction residual: smaller error follows directly from that selection. It is not honest regression validation, and no training/test split would undo prior filtering on all targets. The audit makes no claim that every macro-calorie mismatch is a bad record: rounding, nutrient conventions, and synthetic generation are not established here. No observations are removed.
+Так остаётся 521 строка из 2000. Для полной таблицы и этого подмножества сохранил MAE, RMSE, R² и остатки в `formula_audit.csv`. Меньшая ошибка после такого отбора ожидаема: строки выбраны по самой ошибке. Поэтому подмножество не использую для проверки модели или для кластеризации. Несовпадение с формулой само по себе не означает ошибку записи.
 
-## Artifacts and reproduction
+## Где лежат результаты
 
-From the project root, `run_clustering(Path.cwd())` in the exploratory notebook writes:
+В `results/clustering/` сохраняю:
 
-- `results/clustering/candidates.csv`: internal scores and coverage for every prespecified candidate.
-- `results/clustering/profiles.csv`: mean nutrients in original units and posthoc healthy-label rates for selected KMeans/Ward, the NumPy implementation, and every DBSCAN candidate. Cluster `-1` denotes noise.
-- `results/clustering/assignments.csv`: one row per original observation; `row_number` is one-based, and source `meal_id` is preserved when present. Cluster numbers have no intrinsic ordering and cannot be compared directly between methods.
-- `results/clustering/stability.csv`: the five perturbation diagnostics.
-- `results/clustering/formula_audit.csv`: full-data versus target-selected formula diagnostics.
-- `results/clustering/summary.json`: computed results, interpretation limits, and artifact paths.
-- `reports/figures/clustering_selection.png`, `clustering_pca.png`, and `nutrition_formula_audit.png`: reproducible static figures.
+- `candidates.csv` — метрики и покрытие всех вариантов;
+- `profiles.csv` — размеры и средние нутриенты групп, долю `is_healthy`; `-1` обозначает шум;
+- `assignments.csv` — метку каждой строки, номер строки с единицы и исходный `meal_id`, если он есть;
+- `stability.csv` — пять проверок на подвыборках;
+- `formula_audit.csv` — сравнение формулы на полной таблице и подмножестве;
+- `summary.json` — итоговые числа и пути к файлам.
 
-The function reads `data/raw/healthy_eating.csv` via the project's data loader. The full workflow uses the project's pinned environment; unit checks run with `python -m unittest discover -s tests -p test_kmeans.py`.
+Графики — `clustering_selection.png`, `clustering_pca.png`, `nutrition_formula_audit.png` в `reports/figures/`. Ноутбук вызывает `run_clustering(Path.cwd())`, который читает `data/raw/healthy_eating.csv`. Для запуска нужны зависимости из `requirements.txt`.
+
+Проверка своего алгоритма без CSV: `python -m unittest discover -s tests -p test_kmeans.py`.
