@@ -15,11 +15,11 @@
 
 ## Результаты
 
-| Задача | Результат | Ноутбук | Отчёт |
+| Задача | Результат | Ноутбук | Отчёты |
 |---|---|---|---|
-| Цена автомобиля | CatBoostOptuna: RMSE 1576.904, R² 0.833 на тестовой части | [Регрессия](notebooks/01_regression.ipynb) | [HTML](reports/01_regression.html) |
-| Pima | SVC: average precision 0.710, ROC AUC 0.819 на тестовой части | [Классификация](notebooks/02_classification.ipynb) | [HTML](reports/02_classification.html) |
-| Блюда | KMeans: silhouette 0.085; устойчивых групп на этих признаках не получилось | [Кластеризация](notebooks/03_clustering.ipynb) | [HTML](reports/03_clustering.html) |
+| Цена автомобиля | CatBoostOptuna: RMSE 1576.904, R² 0.833 на тестовой части | [Регрессия](notebooks/01_regression.ipynb) | [PDF](reports/01_regression.pdf) · [HTML](reports/01_regression.html) |
+| Pima | SVC: average precision 0.710, ROC AUC 0.819 на тестовой части | [Классификация](notebooks/02_classification.ipynb) | [PDF](reports/02_classification.pdf) · [HTML](reports/02_classification.html) |
+| Блюда | KMeans: silhouette 0.085; устойчивых групп на этих признаках не получилось | [Кластеризация](notebooks/03_clustering.ipynb) | [PDF](reports/03_clustering.pdf) · [HTML](reports/03_clustering.html) |
 
 Модели для регрессии и классификации выбирал по кросс-валидации. Тестовую часть использовал для финальной проверки.
 
@@ -45,5 +45,7 @@ python scripts/run_notebooks.py
 
 На Linux и macOS: `source .venv/bin/activate`.
 Проверки: `python -m unittest discover -s tests -v`.
+
+Обновление PDF: [инструкция](docs/pdf-export.md).
 
 Стек: Python, pandas, NumPy, scikit-learn, CatBoost, Optuna, matplotlib, Jupyter.

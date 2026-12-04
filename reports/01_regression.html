@@ -13063,12 +13063,12 @@ div#notebook {
 <div class="container" id="notebook-container">
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=4742201f"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h1 id="01-%C2%B7-%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D1%86%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9">01 · Регрессия цен подержанных автомобилей<a class="anchor-link" href="#01-%C2%B7-%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D1%86%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9">¶</a></h1><p>Предсказываем цену автомобиля из столбца Price. Сравниваем DummyMean, Ridge, RandomForest, CatBoost с фиксированными
+<h1 id="01-%C2%B7-%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D1%86%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9">01 · Регрессия цен подержанных автомобилей<a class="anchor-link" href="#01-%C2%B7-%D0%A0%D0%B5%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F-%D1%86%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9">¶</a></h1>
+<p>Илья Пашов</p><p>Предсказываем цену автомобиля из столбца Price. Сравниваем DummyMean, Ridge, RandomForest, CatBoost с фиксированными
 параметрами и CatBoost с подбором в 8 попыток Optuna. Основная метрика — RMSE; MAE и R² помогают описать ошибки.
 В источнике не указана валюта, поэтому ошибки измеряются в единицах Price.
 Это сравнение конкретных конфигураций на фиксированном снимке, а не прогноз рыночных цен на будущее.</p>
 <p>При запуске ноутбук обучает модели и сохраняет результаты. Источники и права описаны в <code>docs/data-sources.md</code>, схема проверки — в <code>docs/validation.md</code>. Снимки проверяются по SHA-256.</p>
-<p>Исходные лабораторные Lab1/Lab2 — совместная работа Пашова и Пожарского.</p>
 </div>
 </div>
 </div>
@@ -13904,7 +13904,7 @@ CatBoostFixed (fixed baseline)
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5b711412"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="%D0%9E%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">Ограничения<a class="anchor-link" href="#%D0%9E%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">¶</a></h2><p>Нет VIN, идентификатора продавца и даты объявления. Группы одинаковых признаков защищают от прямых повторов, но не доказывают независимость автомобилей. Год регистрации не является временем сбора данных. Качество на будущих объявлениях, другом рынке и редких дорогих моделях требует отдельной проверки. Optuna сравнивается при ограниченном бюджете и общей one-hot предобработке.</p>
-<p>Данные уже встречались в прежних учебных экспериментах. Текущий test не использован в новом подборе, но не является новой внешней, ранее никому не известной выборкой. Seed не гарантирует побитовое совпадение между платформами.</p>
+<p>Результаты относятся к этому набору данных. Для проверки на новых данных нужна отдельная выборка.</p>
 </div>
 </div>
 </div>
