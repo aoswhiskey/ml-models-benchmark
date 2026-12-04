@@ -33,12 +33,12 @@
     "atol": 1e-10,
     "rtol": 1e-10
   },
-  "seconds": 36.59696560000884,
+  "seconds": 59.079721699999936,
   "source_sha256": {
-    "src/__init__.py": "2a5aac429439a01d83e6786a8abfb3d9c4f5cfcfb81da93f16639947e77036db",
-    "src/clustering.py": "86c8686791b165125f536413baac93304001add54221a6219cc79519e8e54451",
-    "src/data.py": "0750e9f38dd816c3a0a38ff4637cda5ea8f4d79eb93537f40b85c7ac3ed784c3",
-    "src/kmeans.py": "f823b64b5129b52a44af574720b181548cb8e0d3983dcefc52e4d2126028a4fe",
-    "src/supervised.py": "5512c9cf317cacf547eaa98bd46517a48445b48828432f6f757fe234540b6dde"
+    "src/__init__.py": "b6f1611be7c101f1a6c0cf58c76e8214b08aa1f005521ac059a8f14cb4f42c19",
+    "src/clustering.py": "a5c97a12ce60c4601238168ba0a71e646d9894a90a9f64f4807ee8bb735dc2a5",
+    "src/data.py": "7895f890123b6b3750da1db1b11fb8b1342826a7039055958d57f63900b6eefd",
+    "src/kmeans.py": "96ffe4173dacec3d87f5c9395c463f1c1a21263de1ba25cba93697fb4f5bdfe3",
+    "src/supervised.py": "f043eca751fff8a5e6381f317945be25c8d454450990bce2d53a0ccc9e6a8778"
   }
 }

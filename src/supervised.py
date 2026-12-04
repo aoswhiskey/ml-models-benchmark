@@ -1,4 +1,4 @@
-"""Selection sees development data only; final evaluation is a separate step."""
+"""Подбирает модель на обучающей части. Test проверяется отдельно."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -134,14 +134,14 @@ def model_specs(task):
 
 
 def choose_champion(cv_table: pd.DataFrame, task: str) -> str:
-    """No test columns are read, even if a caller has attached them to a table."""
+    """Не читает столбцы test, даже если они есть в таблице."""
     column = f"cv_{PRIMARY[task]}_mean"
     ordered = cv_table.sort_values([column, "model"], ascending=[task == "regression", True], kind="stable")
     return str(ordered.iloc[0]["model"])
 
 
 def search_models(x_dev: pd.DataFrame, y_dev: pd.Series, folds, task: str, directory: Path, fold_digest: str):
-    """This function has neither test rows nor test labels in its arguments."""
+    """Получает только обучающие строки и метки."""
     directory.mkdir(parents=True, exist_ok=True)
     cv_rows, fold_rows, fitted, parameters = [], [], {}, {}
     scorer = SCORING[task]
@@ -203,7 +203,7 @@ def search_models(x_dev: pd.DataFrame, y_dev: pd.Series, folds, task: str, direc
     champion = choose_champion(cv_table, task)
     cv_table.to_csv(directory / "cv_comparison.csv", index=False)
     pd.DataFrame(fold_rows).to_csv(directory / "cv_fold_metrics.csv", index=False)
-    # Freeze all selected configurations and champion BEFORE any holdout predictions.
+    # Сохраняем выбранные настройки до предсказаний на test.
     write_json(directory / "selection.json", {"task": task, "seed": SEED, "primary_metric": primary,
                "champion": champion, "best_params": parameters, "fold_sha256": fold_digest,
                "selection_uses": "development CV only", "test_used_in_selection": False})

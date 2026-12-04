@@ -1,1 +1,1 @@
-"""Reproducible, task-specific ML experiments."""
+"""Эксперименты с моделями для трёх задач."""

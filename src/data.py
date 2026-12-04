@@ -1,4 +1,4 @@
-"""Read immutable local snapshots and make target-independent row/group IDs."""
+"""Читает CSV и создаёт ID строк и групп без целевого признака."""
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +31,7 @@ def load_snapshot(root: Path, name: str) -> pd.DataFrame:
 
 
 def predictor_groups(frame: pd.DataFrame) -> pd.Series:
-    """SHA-256 of canonical predictor values only; never use the price."""
+    """Считает SHA-256 по признакам, без цены."""
     def fingerprint(row):
         values = [None if pd.isna(v) else v.item() if isinstance(v, np.generic) else v for v in row]
         return hashlib.sha256(json.dumps(values, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()

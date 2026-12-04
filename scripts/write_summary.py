@@ -1,4 +1,4 @@
-"""Generate README/result narrative from computed JSON/CSV artifacts."""
+"""Обновляет README и выводы по сохранённым JSON и CSV."""
 import json
 from pathlib import Path
 from textwrap import dedent

@@ -1,7 +1,7 @@
-"""Small NumPy implementation of Lloyd's k-means for an educational comparison.
+"""Реализация KMeans на NumPy.
 
-The objective and numerical edge cases are unit tested independently. Agreement
-with scikit-learn is a useful diagnostic, not a proof of correctness.
+Сумма квадратов расстояний и крайние случаи проверяются тестами.
+Сравнение со sklearn — дополнительная проверка.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import numpy as np
 
 
 class NumpyKMeans:
-    """CPU k-means++ followed by Lloyd iterations and multiple restarts.
+    """Инициализация k-means++, шаги Ллойда и несколько запусков на CPU.
 
     Empty clusters are moved to the currently worst represented observations.
     Fewer distinct observations than clusters is allowed: some final clusters
@@ -50,7 +50,7 @@ class NumpyKMeans:
 
     @staticmethod
     def _distances(X: np.ndarray, centers: np.ndarray) -> np.ndarray:
-        # Direct differences avoid cancellation for points close to a center.
+        # Прямая разность точнее для точек рядом с центром.
         return np.square(X[:, None, :] - centers[None, :, :]).sum(axis=2)
 
     def _initialize(self, X: np.ndarray, rng: np.random.Generator) -> np.ndarray:

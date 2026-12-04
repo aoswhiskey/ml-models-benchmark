@@ -1,4 +1,4 @@
-"""Small PDF layout shared by the project reports."""
+"""Общие настройки оформления PDF."""
 from io import BytesIO
 from pathlib import Path
 import os

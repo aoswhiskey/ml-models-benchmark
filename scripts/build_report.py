@@ -1,4 +1,4 @@
-"""Build three short PDF reports from saved model results."""
+"""Создаёт три PDF по сохранённым результатам моделей."""
 import csv
 import json
 from pathlib import Path

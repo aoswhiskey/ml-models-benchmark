@@ -1,4 +1,4 @@
-"""Reproducible, exploratory nutrition clustering and data-generation audits."""
+"""Кластеризация блюд и проверка формулы калорий."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ FEATURES = [
 
 
 def _internal_scores(X: np.ndarray, labels: np.ndarray) -> dict:
-    """For DBSCAN, scores describe covered observations, never the noise."""
+    """Для DBSCAN считает метрики только по точкам без шума."""
     covered = labels != -1
     labels_covered = labels[covered]
     n_clusters = len(np.unique(labels_covered))
@@ -70,7 +70,7 @@ def _profiles(food: pd.DataFrame, name: str, labels: np.ndarray) -> pd.DataFrame
 
 
 def _formula_audit(food: pd.DataFrame) -> tuple[pd.DataFrame, dict, np.ndarray, np.ndarray]:
-    """A deterministic formula audit, with no training or regression validation."""
+    """Проверяет фиксированную формулу без обучения модели."""
     target = food["calories"].to_numpy(dtype=float)
     macro = (
         4 * food["protein_g"] + 4 * food["carbs_g"] + 9 * food["fat_g"]
@@ -265,7 +265,7 @@ def run_clustering(root: Path) -> dict:
     for repeat in range(5):
         seed = SEED + repeat
         indexes = np.random.default_rng(seed).choice(len(food), size=int(0.8 * len(food)), replace=False)
-        # Every perturbation refits its own scaling on its own subsample.
+        # Для каждой подвыборки заново обучаем scaler.
         own_scaler = StandardScaler().fit(values[indexes])
         model = KMeans(n_clusters=k, n_init=10, random_state=seed)
         model.fit(own_scaler.transform(values[indexes]))
@@ -292,8 +292,8 @@ def run_clustering(root: Path) -> dict:
     profiles = pd.concat([_profiles(food, name, labels) for name, labels in exported_labels.items()], ignore_index=True)
     posthoc = {}
     for name, labels in exported_labels.items():
-        # Includes noise as label -1 for this external descriptive comparison.
-        # Neither label was available to preprocessing, fitting, or k selection.
+        # Внешние метрики считают шум отдельной меткой -1.
+        # Эти метки не участвуют в подготовке и выборе кластеров.
         posthoc[name] = {
             "ari_is_healthy": float(adjusted_rand_score(food["is_healthy"], labels)),
             "ari_diet_type": float(adjusted_rand_score(food["diet_type"], labels)),
@@ -313,7 +313,7 @@ def run_clustering(root: Path) -> dict:
         ("stability", stability_table), ("formula_audit", formula_table),
     ]:
         table.to_csv(results / f"{name}.csv", index=False)
-    # Keep undefined DBSCAN scores as JSON null, not nonstandard NaN values.
+    # Неопределённые метрики DBSCAN сохраняем как null.
     density_records = [row for row in candidates if row["algorithm"] == "dbscan"]
     summary = {
         "dataset": {
