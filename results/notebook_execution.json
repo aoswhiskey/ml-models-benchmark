@@ -1,0 +1,23 @@
+[
+  {
+    "notebook": "01_regression.ipynb",
+    "code_cells": 6,
+    "seconds": 32.06187950000458,
+    "errors": 0,
+    "fresh_kernel": true
+  },
+  {
+    "notebook": "02_classification.ipynb",
+    "code_cells": 6,
+    "seconds": 6.967453200006275,
+    "errors": 0,
+    "fresh_kernel": true
+  },
+  {
+    "notebook": "03_clustering.ipynb",
+    "code_cells": 6,
+    "seconds": 4.125040800005081,
+    "errors": 0,
+    "fresh_kernel": true
+  }
+]

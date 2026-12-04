@@ -1,0 +1,20 @@
+name: Validate saved ML reports
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  saved-reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install nbformat==5.10.4
+      # Training data are excluded until redistribution terms are confirmed.
+      # This job checks saved outputs, source hashes, links and offline reports.
+      - run: python scripts/check_delivery.py

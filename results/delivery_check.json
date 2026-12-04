@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checked_local_markdown_links": 19,
+  "notebooks": [
+    {
+      "name": "01_regression.ipynb",
+      "executed_cells": 6,
+      "offline_html": true,
+      "stderr": false
+    },
+    {
+      "name": "02_classification.ipynb",
+      "executed_cells": 6,
+      "offline_html": true,
+      "stderr": false
+    },
+    {
+      "name": "03_clustering.ipynb",
+      "executed_cells": 6,
+      "offline_html": true,
+      "stderr": false
+    }
+  ],
+  "source_hashes_match_reproduction": true,
+  "png_figures": 7
+}

@@ -1,0 +1,23 @@
+{
+  "task": "classification",
+  "seed": 42,
+  "primary_metric": "average_precision",
+  "champion": "SVC",
+  "best_params": {
+    "DummyPrior": {},
+    "LogisticRegression": {
+      "model__C": 1
+    },
+    "SVC": {
+      "model__C": 10,
+      "model__gamma": 0.01
+    },
+    "RandomForest": {
+      "model__max_depth": 8,
+      "model__min_samples_leaf": 1
+    }
+  },
+  "fold_sha256": "15fd21abb8513a0eae15f3e6660e434498920d0866a6082810abf0b06efeaa39",
+  "selection_uses": "development CV only",
+  "test_used_in_selection": false
+}

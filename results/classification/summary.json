@@ -1,0 +1,69 @@
+{
+  "task": "classification",
+  "seed": 42,
+  "rows": 768,
+  "development_rows": 614,
+  "test_rows": 154,
+  "test_row_fraction": 0.20052083333333334,
+  "n_features": 8,
+  "primary_metric": "average_precision",
+  "champion_selected_by_cv": "SVC",
+  "champion": {
+    "model": "SVC",
+    "candidates": 9,
+    "cv_fits": 45,
+    "search_and_refit_seconds": 0.6542269999918062,
+    "fold_sha256": "15fd21abb8513a0eae15f3e6660e434498920d0866a6082810abf0b06efeaa39",
+    "cv_average_precision_mean": 0.75049407892572,
+    "cv_average_precision_std": 0.03371239386660088,
+    "cv_roc_auc_mean": 0.8431962901439645,
+    "cv_roc_auc_std": 0.014530365009771326,
+    "cv_f1_mean": 0.6366002131564816,
+    "cv_f1_std": 0.018057973481246336,
+    "test_average_precision": 0.7100591601433417,
+    "test_roc_auc": 0.8194444444444445,
+    "test_f1": 0.5490196078431373,
+    "test_precision": 0.5833333333333334,
+    "test_recall": 0.5185185185185185,
+    "test_balanced_accuracy": 0.6592592592592592
+  },
+  "baseline": {
+    "model": "DummyPrior",
+    "candidates": 1,
+    "cv_fits": 5,
+    "search_and_refit_seconds": 0.04311930001131259,
+    "fold_sha256": "15fd21abb8513a0eae15f3e6660e434498920d0866a6082810abf0b06efeaa39",
+    "cv_average_precision_mean": 0.34852725576436094,
+    "cv_average_precision_std": 0.002132480341196863,
+    "cv_roc_auc_mean": 0.5,
+    "cv_roc_auc_std": 0.0,
+    "cv_f1_mean": 0.0,
+    "cv_f1_std": 0.0,
+    "test_average_precision": 0.35064935064935066,
+    "test_roc_auc": 0.5,
+    "test_f1": 0.0,
+    "test_precision": 0.0,
+    "test_recall": 0.0,
+    "test_balanced_accuracy": 0.5
+  },
+  "fold_sha256": "15fd21abb8513a0eae15f3e6660e434498920d0866a6082810abf0b06efeaa39",
+  "n_folds": 5,
+  "test_used_in_selection": false,
+  "cv_std_is_confidence_interval": false,
+  "unequal_search_budgets": true,
+  "python": "3.11.9",
+  "positive_class": 1,
+  "development_prevalence": 0.3485342019543974,
+  "test_prevalence": 0.35064935064935066,
+  "confusion_matrix": [
+    [
+      80,
+      20
+    ],
+    [
+      26,
+      28
+    ]
+  ],
+  "threshold_policy": "sklearn predict: probability > 0.5 (ties class 0); SVC decision boundary 0; fixed before test"
+}

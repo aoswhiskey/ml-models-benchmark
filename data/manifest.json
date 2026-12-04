@@ -1,0 +1,20 @@
+{
+  "cars": {
+    "path": "data/raw/used_cars.csv",
+    "sha256": "4528bcb68849e35112b00062102f5be9e485054bb333731d9ed07579b21d399e",
+    "shape": [3685, 14],
+    "original_path": "3/5/sisi/lab5/used_cars_UK.csv"
+  },
+  "pima": {
+    "path": "data/raw/pima_diabetes.csv",
+    "sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "shape": [768, 9],
+    "original_path": "3/5/sisi/lab3/diabetes.csv"
+  },
+  "food": {
+    "path": "data/raw/healthy_eating.csv",
+    "sha256": "01136ba1248b5fb4438c45fb4dd48a0765cd93b07f1b8825be7950c0c62c50e8",
+    "shape": [2000, 20],
+    "original_path": "3/5/sisi/lab1/healthy_eating_dataset.csv"
+  }
+}

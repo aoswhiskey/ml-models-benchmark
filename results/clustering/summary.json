@@ -1,0 +1,227 @@
+{
+  "dataset": {
+    "source_path": "data/raw/healthy_eating.csv",
+    "n_rows": 2000,
+    "n_features": 9,
+    "features": [
+      "calories",
+      "protein_g",
+      "carbs_g",
+      "fat_g",
+      "fiber_g",
+      "sugar_g",
+      "sodium_mg",
+      "cholesterol_mg",
+      "serving_size_g"
+    ],
+    "n_rows_dropped": 0,
+    "scaling": "StandardScaler fit on all rows for exploration"
+  },
+  "selection": {
+    "criterion": "highest full-data silhouette separately within KMeans and Ward; ties choose smaller k",
+    "candidate_k": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "kmeans": {
+      "candidate_id": "kmeans_k2",
+      "k": 2,
+      "silhouette": 0.08501154280912523
+    },
+    "ward": {
+      "candidate_id": "ward_k2",
+      "k": 2,
+      "silhouette": 0.04991052494177092
+    },
+    "scope": "exploratory description, not held-out generalization"
+  },
+  "dbscan": {
+    "min_samples": 15,
+    "candidates": [
+      {
+        "candidate_id": "dbscan_eps1.8",
+        "algorithm": "dbscan",
+        "k": null,
+        "eps": 1.8,
+        "min_samples": 15,
+        "inertia": null,
+        "silhouette_population": "non_noise_rows_only",
+        "n_clusters": 7,
+        "n_noise": 1506,
+        "coverage": 0.247,
+        "silhouette_defined": true,
+        "silhouette": -0.024849864383728153,
+        "davies_bouldin": 1.723111568767243,
+        "calinski_harabasz": 18.736622472950316
+      },
+      {
+        "candidate_id": "dbscan_eps2.1",
+        "algorithm": "dbscan",
+        "k": null,
+        "eps": 2.1,
+        "min_samples": 15,
+        "inertia": null,
+        "silhouette_population": "non_noise_rows_only",
+        "n_clusters": 1,
+        "n_noise": 39,
+        "coverage": 0.9805,
+        "silhouette_defined": false,
+        "silhouette": null,
+        "davies_bouldin": null,
+        "calinski_harabasz": null
+      },
+      {
+        "candidate_id": "dbscan_eps2.4",
+        "algorithm": "dbscan",
+        "k": null,
+        "eps": 2.4,
+        "min_samples": 15,
+        "inertia": null,
+        "silhouette_population": "non_noise_rows_only",
+        "n_clusters": 1,
+        "n_noise": 0,
+        "coverage": 1.0,
+        "silhouette_defined": false,
+        "silhouette": null,
+        "davies_bouldin": null,
+        "calinski_harabasz": null
+      }
+    ],
+    "ranking": "No cross-method winner; silhouette is conditional on non-noise coverage"
+  },
+  "stability": {
+    "repeats": 5,
+    "subsample_fraction": 0.8,
+    "k": 2,
+    "mean_ari_vs_reference": 0.0011402305289327124,
+    "min_ari_vs_reference": -0.00041860706654560473,
+    "max_ari_vs_reference": 0.002751056091832449,
+    "interpretation": "Descriptive sensitivity to 80% subsampling and refit scaling; all-row predictions overlap the reference, so this is not out-of-sample validation"
+  },
+  "custom_kmeans": {
+    "implementation": "NumPy CPU k-means++, Lloyd iterations, farthest-row empty-cluster handling",
+    "k": 2,
+    "n_init": 10,
+    "seed": 42,
+    "n_iter": 43,
+    "inertia": 16438.40458013414,
+    "internal_scores": {
+      "n_clusters": 2,
+      "n_noise": 0,
+      "coverage": 1.0,
+      "silhouette_defined": true,
+      "silhouette": 0.08542741506153805,
+      "davies_bouldin": 3.2052107788721584,
+      "calinski_harabasz": 189.80355628079616
+    },
+    "sklearn_inertia": 16452.77949367353,
+    "ari_vs_sklearn": 0.002417833811557026,
+    "interpretation": "Agreement and objective comparisons are diagnostics, not proofs; independent edge-case and known-objective tests are in tests/test_kmeans.py"
+  },
+  "formula_audit": {
+    "healthy_rule": "calories < 700 and fat_g < 25 and sugar_g < 20",
+    "healthy_rule_mismatches": 0,
+    "healthy_rule_agreement": 1.0,
+    "healthy_positive_count": 187,
+    "healthy_positive_fraction": 0.0935,
+    "calorie_baseline": "4 * protein_g + 4 * carbs_g + 9 * fat_g",
+    "old_filter": "abs(calories - calorie_baseline) < 150",
+    "subset_comparison": [
+      {
+        "subset": "all_rows",
+        "n_rows": 2000,
+        "fraction_all_rows": 1.0,
+        "mean_calories": 650.0615,
+        "mean_macro_calories": 745.7397,
+        "calorie_baseline_mae": 336.54479999999995,
+        "calorie_baseline_rmse": 412.76578759630746,
+        "calorie_baseline_r2": -0.7133515155647947,
+        "mean_signed_residual": -95.67820000000002,
+        "is_healthy_rate": 0.0935
+      },
+      {
+        "subset": "old_residual_lt150_subset",
+        "n_rows": 521,
+        "fraction_all_rows": 0.2605,
+        "mean_calories": 729.1861804222649,
+        "mean_macro_calories": 736.0024952015355,
+        "calorie_baseline_mae": 71.48157389635317,
+        "calorie_baseline_rmse": 82.69022703338655,
+        "calorie_baseline_r2": 0.8811742252871415,
+        "mean_signed_residual": -6.816314779270636,
+        "is_healthy_rate": 0.11708253358925144
+      }
+    ],
+    "interpretation": "The old filter uses the regression target calories and the formula residual; its lower error is guaranteed by selection, not evidence of generalization. All observations are retained for clustering. The healthy label is a deterministic threshold rule in this snapshot, not independent health ground truth."
+  },
+  "posthoc": {
+    "kmeans_k2": {
+      "ari_is_healthy": 0.001153763759500697,
+      "ari_diet_type": -0.0004949089585666159,
+      "includes_noise_as_label": false,
+      "role": "posthoc_description_only"
+    },
+    "ward_k2": {
+      "ari_is_healthy": -0.0011462692249828218,
+      "ari_diet_type": 0.00014041087431135746,
+      "includes_noise_as_label": false,
+      "role": "posthoc_description_only"
+    },
+    "numpy_kmeans": {
+      "ari_is_healthy": 0.03328416116783147,
+      "ari_diet_type": 0.0016754971079351395,
+      "includes_noise_as_label": false,
+      "role": "posthoc_description_only"
+    },
+    "dbscan_eps1.8": {
+      "ari_is_healthy": 0.024475387981099276,
+      "ari_diet_type": 0.00041320886249994373,
+      "includes_noise_as_label": true,
+      "role": "posthoc_description_only"
+    },
+    "dbscan_eps2.1": {
+      "ari_is_healthy": 0.04320751526985856,
+      "ari_diet_type": 0.00012426666822605754,
+      "includes_noise_as_label": true,
+      "role": "posthoc_description_only"
+    },
+    "dbscan_eps2.4": {
+      "ari_is_healthy": 0.0,
+      "ari_diet_type": 0.0,
+      "includes_noise_as_label": false,
+      "role": "posthoc_description_only"
+    }
+  },
+  "pca": {
+    "n_components": 2,
+    "explained_variance_ratio_sum": 0.24587589061738613,
+    "purpose": "visualization only; no model selection in 2D"
+  },
+  "artifacts": {
+    "tables": [
+      "results/clustering/candidates.csv",
+      "results/clustering/profiles.csv",
+      "results/clustering/assignments.csv",
+      "results/clustering/stability.csv",
+      "results/clustering/formula_audit.csv"
+    ],
+    "figures": [
+      "reports/figures/clustering_selection.png",
+      "reports/figures/clustering_pca.png",
+      "reports/figures/nutrition_formula_audit.png"
+    ],
+    "summary": "results/clustering/summary.json"
+  },
+  "limitations": [
+    "No independent cluster ground truth or real observation dates are available.",
+    "The healthy label is reconstructed exactly by three nutrient thresholds in this snapshot.",
+    "Random-looking meal names and example.com image URLs suggest synthetic data; provenance is not independently confirmed.",
+    "Choosing k on the full data is exploratory and does not estimate predictive generalization.",
+    "PCA omits variance and is only a projection, not evidence that clusters are separated.",
+    "The calorie formula mismatch is a consistency audit, not a diagnosis of nutritional quality.",
+    "No health advice, invented dates, trend claims, or target-based row filtering are used."
+  ]
+}

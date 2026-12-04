@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "method": "fresh temporary project copy; no preexisting results; subprocess CLI recomputation",
+  "same_environment": true,
+  "different_platform_tested": false,
+  "compared_artifacts": [
+    "results/regression/comparison.csv",
+    "results/regression/cv_comparison.csv",
+    "results/regression/cv_fold_metrics.csv",
+    "results/regression/splits.csv",
+    "results/regression/test_predictions.csv",
+    "results/regression/largest_errors.csv",
+    "results/regression/error_segments.csv",
+    "results/regression/folds.json",
+    "results/regression/selection.json",
+    "results/classification/comparison.csv",
+    "results/classification/cv_comparison.csv",
+    "results/classification/cv_fold_metrics.csv",
+    "results/classification/splits.csv",
+    "results/classification/test_predictions.csv",
+    "results/classification/folds.json",
+    "results/classification/selection.json",
+    "results/clustering/candidates.csv",
+    "results/clustering/profiles.csv",
+    "results/clustering/assignments.csv",
+    "results/clustering/stability.csv",
+    "results/clustering/formula_audit.csv"
+  ],
+  "ignored_fields": [
+    "wall-clock durations"
+  ],
+  "numeric_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-10
+  },
+  "seconds": 36.59696560000884,
+  "source_sha256": {
+    "src/__init__.py": "2a5aac429439a01d83e6786a8abfb3d9c4f5cfcfb81da93f16639947e77036db",
+    "src/clustering.py": "86c8686791b165125f536413baac93304001add54221a6219cc79519e8e54451",
+    "src/data.py": "0750e9f38dd816c3a0a38ff4637cda5ea8f4d79eb93537f40b85c7ac3ed784c3",
+    "src/kmeans.py": "f823b64b5129b52a44af574720b181548cb8e0d3983dcefc52e4d2126028a4fe",
+    "src/supervised.py": "5512c9cf317cacf547eaa98bd46517a48445b48828432f6f757fe234540b6dde"
+  }
+}

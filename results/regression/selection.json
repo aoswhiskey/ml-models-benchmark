@@ -1,0 +1,24 @@
+{
+  "task": "regression",
+  "seed": 42,
+  "primary_metric": "rmse",
+  "champion": "CatBoostOptuna",
+  "best_params": {
+    "DummyMean": {},
+    "Ridge": {
+      "model__alpha": 10
+    },
+    "RandomForest": {
+      "model__min_samples_leaf": 1
+    },
+    "CatBoostFixed": {},
+    "CatBoostOptuna": {
+      "model__depth": 4,
+      "model__learning_rate": 0.1385613281701473,
+      "model__l2_leaf_reg": 5.395030966670228
+    }
+  },
+  "fold_sha256": "733b82b4bc313e7e62846e7a4656f0b336cb644e8d2d2769e2113b0e363f819e",
+  "selection_uses": "development CV only",
+  "test_used_in_selection": false
+}
